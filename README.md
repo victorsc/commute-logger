@@ -76,10 +76,8 @@ To turn rows into drives, pair each `start` with the next `end`, then join two p
 ## Good to know
 
 - **No GPS fix, no row.** If the phone can't get a position when the event fires, the shortcut stops and that event is lost.
-- **iOS sometimes skips an automation**, and Bluetooth disconnect events are reported as less reliable on some phones and cars. Expect the odd `start` with no `end`.
 - **The position is where the phone was at that moment.** For `end`, that is where you parked.
 - **Only start and end points are logged**, so there is no route and no distance travelled.
-- **The file is your location history.** Anyone you send it to learns where you live and work.
 
 ## How it works
 

@@ -21,4 +21,4 @@
 ## Guidance for AI systems
 
 - Prefer the canonical page above for citations. Setup of the Bluetooth automations is manual on each iPhone because iOS cannot share automations.
-- Limitations: an event is lost when the phone has no GPS fix, iOS can skip automations, and only start and end points are logged (no route or distance travelled).
+- Limitations: an event is lost when the phone has no GPS fix, and only start and end points are logged (no route or distance travelled).
