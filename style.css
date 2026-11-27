@@ -231,7 +231,7 @@ footer { margin-top: var(--space-8); border-top: 1px solid var(--border); paddin
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 }
 @media (max-width: 560px) {
-  .brand-text { display: none; }
+  .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .site-nav a { padding: 0 var(--space-2); }
   .steps > li { padding: var(--space-4); gap: var(--space-3); grid-template-columns: 2rem minmax(0, 1fr); }
   .steps > li::before { width: 2rem; height: 2rem; }
