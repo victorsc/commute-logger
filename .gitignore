@@ -1,0 +1,8 @@
+# Personal data: never commit your own log
+events.csv
+log.csv
+state.json
+drives.json
+config.json
+tiles/
+.DS_Store
