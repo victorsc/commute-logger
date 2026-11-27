@@ -92,9 +92,15 @@ Each shortcut does the same few things:
 
 You can open either shortcut in the Shortcuts app to see exactly what it does. Neither one sends data anywhere.
 
-## Other tools
+## Analyse it with your favorite LLM
 
-If you want full routes, distances or GPX files, an app does that better than this. [Driveline](https://github.com/dglancy/Driveline) is an open-source iOS app that records drives and starts and stops from the same kind of Bluetooth automations. [Travel Tracker](https://github.com/turagit/travel_tracker) logs trips to an Apple Note for mileage records.
+The file is plain text, so any LLM can read it. Upload `events.csv`, or paste its contents, with a prompt like this:
+
+> Here is a CSV of my car's Bluetooth connect (start) and disconnect (end) events. Columns: event, timestamp (local time), lat, lon. There is no header row. Bluetooth drops for a second while the engine starts, so merge an end followed by a start less than 90 seconds later into one drive, and ignore anything shorter than a minute. Then list my drives with departure time, arrival time, duration and straight-line distance. Group the start and end points into places and guess which are home and work. Finally, show my average commute duration by weekday and by departure hour.
+
+Other things to ask: which day has the slowest commute, how often you stop on the way home, what time to leave to arrive by 9, or a map of your drives.
+
+Your file shows where you live and work. Check what the service does with uploaded files before you send it, or use a model that runs on your own computer.
 
 ## License
 

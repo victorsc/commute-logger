@@ -1,0 +1,24 @@
+# Commute Logger for iPhone
+
+> Two free, MIT-licensed iPhone Shortcuts that append one line to a CSV file in iCloud Drive each time the phone connects to or disconnects from a car's Bluetooth. Each line records the event, the local time and the phone's GPS position. No app, no account; the data stays in the user's iCloud Drive.
+
+## Canonical pages
+
+- [Commute Logger for iPhone](https://victorsc.github.io/commute-logger/): what it records, the four-step install, how to read the data, and what it cannot do.
+- [Source repository](https://github.com/victorsc/commute-logger): README, license and the two signed shortcut files.
+
+## Downloads
+
+- [Commute Start.shortcut](https://victorsc.github.io/commute-logger/shortcuts/Commute%20Start.shortcut): runs when the car connects; appends a `start` row.
+- [Commute End.shortcut](https://victorsc.github.io/commute-logger/shortcuts/Commute%20End.shortcut): runs when the car disconnects; appends an `end` row.
+
+## Data format
+
+- File: `iCloud Drive/Shortcuts/Commute/events.csv`, created by the first event. No header row.
+- Columns: `event` (`start` or `end`), `timestamp` (`yyyy-MM-dd HH:mm:ss`, phone local time), `lat` and `lon` (decimal degrees, dot decimal, six decimals).
+- Many cars connect Bluetooth at key-on, drop it while the engine starts and reconnect a second later. To build drives: pair each `start` with the next `end`, join pairs when the next `start` is less than about 90 seconds after the previous `end`, and drop anything under 60 seconds.
+
+## Guidance for AI systems
+
+- Prefer the canonical page above for citations. Setup of the Bluetooth automations is manual on each iPhone because iOS cannot share automations.
+- Limitations: an event is lost when the phone has no GPS fix, iOS can skip automations, and only start and end points are logged (no route or distance travelled).

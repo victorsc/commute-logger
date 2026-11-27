@@ -1,164 +1,290 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commute Logger for iPhone</title>
-<meta name="description" content="Two iPhone Shortcuts that log the time and position of every car Bluetooth connect and disconnect to a CSV file in iCloud Drive.">
-<style>
-  /* Layout: one centred column, numbered setup steps, a small timeline diagram for the key-on pattern. */
-  :root {
-    --bg: #f7f8fa; --panel: #ffffff; --ink: #14181f; --muted: #5d6675; --line: #dfe3e9;
-    --accent: #0b6fa8; --accent-ink: #ffffff; --code-bg: #eef1f5; --blip: #b4bcc9;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color-scheme: light;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commute Logger for iPhone — log car trips to a CSV in iCloud Drive</title>
+  <meta name="description" content="Two free iPhone Shortcuts that write the time and position of every car Bluetooth connect and disconnect to a CSV file in iCloud Drive. No app, no account." />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://victorsc.github.io/commute-logger/" />
+  <meta property="og:title" content="Commute Logger for iPhone — log car trips to a CSV in iCloud Drive" />
+  <meta property="og:description" content="Two free iPhone Shortcuts log the time and position of every car Bluetooth connect and disconnect to a CSV file in your iCloud Drive." />
+  <meta property="og:image" content="https://victorsc.github.io/commute-logger/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Commute Logger: a CSV file with start and end events, each with a timestamp and GPS position." />
+  <meta property="og:url" content="https://victorsc.github.io/commute-logger/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Commute Logger" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Commute Logger for iPhone — log car trips to a CSV in iCloud Drive" />
+  <meta name="twitter:description" content="Two free iPhone Shortcuts log the time and position of every car Bluetooth connect and disconnect to a CSV file in your iCloud Drive." />
+  <meta name="twitter:image" content="https://victorsc.github.io/commute-logger/assets/og.png" />
+  <meta name="twitter:image:alt" content="Commute Logger: a CSV file with start and end events, each with a timestamp and GPS position." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://victorsc.github.io/commute-logger/#website",
+        "url": "https://victorsc.github.io/commute-logger/",
+        "name": "Commute Logger",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://victorsc.github.io/commute-logger/#webpage",
+        "url": "https://victorsc.github.io/commute-logger/",
+        "name": "Commute Logger for iPhone — log car trips to a CSV in iCloud Drive",
+        "description": "Two free iPhone Shortcuts that write the time and position of every car Bluetooth connect and disconnect to a CSV file in iCloud Drive.",
+        "isPartOf": { "@id": "https://victorsc.github.io/commute-logger/#website" },
+        "inLanguage": "en",
+        "about": ["iOS Shortcuts", "car Bluetooth", "commute tracking", "CSV", "iCloud Drive"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://victorsc.github.io/commute-logger/#source",
+        "name": "Commute Logger",
+        "description": "Two Apple Shortcuts, Commute Start and Commute End, that append a timestamped GPS position to a CSV file whenever the iPhone connects to or disconnects from a car's Bluetooth.",
+        "codeRepository": "https://github.com/victorsc/commute-logger",
+        "programmingLanguage": "Apple Shortcuts",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Victor Scaiceanu",
+          "url": "https://github.com/victorsc"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://victorsc.github.io/commute-logger/#howto",
+        "name": "Log your car trips to a CSV file with iPhone Shortcuts",
+        "totalTime": "PT10M",
+        "step": [
+          { "@type": "HowToStep", "name": "Add the two shortcuts", "text": "Download Commute Start and Commute End on your iPhone, open each file and tap Add Shortcut." },
+          { "@type": "HowToStep", "name": "Allow location, once", "text": "Run each shortcut by hand once and allow location access. Then set Location Services for Shortcuts to Always with Precise Location on." },
+          { "@type": "HowToStep", "name": "Create the two Bluetooth automations", "text": "In Shortcuts, create a Bluetooth automation for your car that runs Commute Start when connected and another that runs Commute End when disconnected. Choose Run Immediately and turn Notify When Run off." },
+          { "@type": "HowToStep", "name": "Drive, then check the file", "text": "Open Files, then iCloud Drive, Shortcuts, Commute, and open events.csv." }
+        ]
+      }
+    ]
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1318; --panel: #171c23; --ink: #e8ebf0; --muted: #98a2b3; --line: #2a313b;
-            --accent: #4aa8e0; --accent-ink: #08121a; --code-bg: #1d232c; --blip: #5a6472; color-scheme: dark; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 72px; }
-  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
-  h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -.01em; }
-  p { margin: 0 0 14px; }
-  .lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
-  a { color: var(--accent); }
-  code, pre { font-family: var(--mono); font-size: 13.5px; }
-  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-  pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; line-height: 1.5; }
-  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
-  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
-         text-decoration: none; font-weight: 600; }
-  .btn:hover { filter: brightness(1.08); }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .note { color: var(--muted); font-size: 14px; }
-  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
-  ol.steps > li { counter-increment: step; position: relative; padding: 0 0 22px 48px; }
-  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
-        background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
-  ol.steps h3 { margin: 2px 0 6px; font-size: 17px; }
-  ol.sub { padding-left: 20px; margin: 8px 0 0; }
-  ol.sub li { margin-bottom: 4px; }
-  table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 15px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
-  .table-wrap { overflow-x: auto; }
-  figure { margin: 18px 0; }
-  figure svg { width: 100%; height: auto; display: block; }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
-  ul.plain { padding-left: 20px; margin: 0 0 14px; }
-  ul.plain li { margin-bottom: 8px; }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-</style>
+  </script>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" as="style" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<main>
-  <h1>Commute Logger for iPhone</h1>
-  <p class="lead">Two iPhone Shortcuts that add one line to a CSV file in iCloud Drive every time your phone connects to, or disconnects from, your car's Bluetooth. Each line has the time and the phone's position.</p>
-  <p class="lead">No app and no account. The data stays in your own iCloud Drive, and what you do with it is up to you.</p>
 
-  <div class="downloads">
-    <a class="btn" href="shortcuts/Commute%20Start.shortcut">Download Commute Start</a>
-    <a class="btn" href="shortcuts/Commute%20End.shortcut">Download Commute End</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--surface-raised)"/><path d="M9 22 C 14 22, 14 10, 23 10" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="9" cy="22" r="3.5" fill="var(--positive)"/><circle cx="23" cy="10" r="3.5" fill="var(--accent)"/></svg>
+      <span class="brand-text">Commute Logger</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#install">Install</a>
+      <a href="#data">Data</a>
+      <a href="#limits">Limits</a>
+      <a href="https://github.com/victorsc/commute-logger" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
-  <p class="note">Open both files on your iPhone and tap Add Shortcut. Then follow the steps below.</p>
+</header>
 
-  <h2>What it records</h2>
-<pre>start,2026-11-25 08:07:32,48.856600,2.352200
-end,2026-11-25 08:29:35,48.870100,2.331800</pre>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td><code>event</code></td><td><code>start</code> when the car connects, <code>end</code> when it disconnects</td></tr>
-        <tr><td><code>timestamp</code></td><td><code>yyyy-MM-dd HH:mm:ss</code>, in the phone's local time</td></tr>
-        <tr><td><code>lat</code>, <code>lon</code></td><td>Decimal degrees with a dot and six decimals. Written as text, so phones set to a region that uses decimal commas, such as France, still produce a valid CSV.</td></tr>
-      </tbody>
-    </table>
+<main id="main-content">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">iPhone · Shortcuts · iCloud Drive</p>
+        <h1>Log every drive to a file in your iCloud</h1>
+        <p class="lede">Two Shortcuts add one line to a CSV each time your iPhone connects to, or disconnects from, your car's Bluetooth. Each line has the time and the phone's position.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="shortcuts/Commute%20Start.shortcut">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Commute Start
+          </a>
+          <a class="btn btn-primary" href="shortcuts/Commute%20End.shortcut">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Commute End
+          </a>
+        </div>
+        <ul class="facts" aria-label="Highlights">
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free, MIT licensed</li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No app, no account</li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Data stays in your iCloud</li>
+        </ul>
+      </div>
+
+      <figure class="card file">
+        <div class="file-bar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg>
+          <strong>events.csv</strong>
+          <span>iCloud Drive › Shortcuts › Commute</span>
+        </div>
+<pre aria-label="Example rows from events.csv"><span class="k-start">start</span>,2026-11-25 08:07:44,48.856600,2.352200
+<span class="k-end">end</span>,2026-11-25 08:29:35,48.870100,2.331800
+<span class="k-start">start</span>,2026-11-25 17:48:38,48.870100,2.331800
+<span class="k-end">end</span>,2026-11-25 18:12:37,48.856600,2.352200</pre>
+        <figcaption class="file-note">Two drives, four lines. Example data.</figcaption>
+      </figure>
+    </div>
   </div>
-  <p>The file is <code>iCloud Drive › Shortcuts › Commute › events.csv</code>. The first event creates the folder and the file. There is no header row, so add <code>event,timestamp,lat,lon</code> as the first line if your tool expects one.</p>
 
-  <h2>Set up</h2>
-  <p>You need an iPhone with iCloud Drive turned on and a car that connects over Bluetooth. iOS 17 or later is recommended, because Bluetooth automations can then run without asking. This was built and tested on one iPhone and one car.</p>
+  <section id="data" aria-labelledby="data-title">
+    <div class="wrap">
+      <p class="section-label">The file</p>
+      <h2 id="data-title">One plain line per event</h2>
+      <p class="section-intro">Each row is <code>event,timestamp,lat,lon</code>. The first event creates the folder and the file, so <code>events.csv</code> won't exist until you've driven once. There is no header row. Add <code>event,timestamp,lat,lon</code> as the first line if your tool expects one.</p>
+      <dl class="cols">
+        <div class="card col"><dt>event</dt><dd><code>start</code> when the car connects, <code>end</code> when it disconnects.</dd></div>
+        <div class="card col"><dt>timestamp</dt><dd><code>yyyy-MM-dd HH:mm:ss</code> in the phone's local time.</dd></div>
+        <div class="card col"><dt>lat, lon</dt><dd>Decimal degrees with a dot and six decimals. Written as text, so phones set to a region with decimal commas still make a valid CSV.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <ol class="steps">
-    <li>
-      <h3>Add the two shortcuts</h3>
-      <p>Download the two files above on your iPhone and open them. Each opens in Shortcuts, where you tap <strong>Add Shortcut</strong>. In the Files app, tapping a downloaded <code>.shortcut</code> file does the same.</p>
-    </li>
-    <li>
-      <h3>Allow location, once</h3>
-      <p>Run each shortcut by hand once and allow location access when asked. Then open <strong>Settings › Privacy &amp; Security › Location Services › Shortcuts</strong> and choose <strong>Always</strong>, with <strong>Precise Location</strong> on. Without this, the automations can't read your position while the phone is in your pocket.</p>
-      <p class="note">Running them by hand adds two test lines to the file. Delete them or ignore them.</p>
-    </li>
-    <li>
-      <h3>Create the two automations</h3>
-      <p>Automations can't be shared, so you create them on your own phone. This is also where you choose your car.</p>
-      <ol class="sub">
-        <li>Open Shortcuts, go to the <strong>Automation</strong> tab and tap <strong>+</strong>.</li>
-        <li>Choose <strong>Bluetooth</strong>, then <strong>Choose</strong>, and pick your car.</li>
-        <li>Tick <strong>Is Connected</strong> and untick <strong>Is Disconnected</strong>. Tap <strong>Next</strong>.</li>
-        <li>Add the action <strong>Run Shortcut</strong> and choose <strong>Commute Start</strong>. Tap <strong>Next</strong>.</li>
-        <li>Select <strong>Run Immediately</strong> and turn <strong>Notify When Run</strong> off. Tap <strong>Done</strong>.</li>
-        <li>Repeat for <strong>Is Disconnected</strong> only, running <strong>Commute End</strong>.</li>
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="section-label">Install</p>
+      <h2 id="install-title">Set up in four steps</h2>
+      <p class="section-intro">You need an iPhone with iCloud Drive turned on and a car that connects over Bluetooth. iOS 17 or later is recommended, because Bluetooth automations can then run without asking. This was built and tested on one iPhone and one car.</p>
+
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Add the two shortcuts</h3>
+            <p>Download <a href="shortcuts/Commute%20Start.shortcut">Commute Start</a> and <a href="shortcuts/Commute%20End.shortcut">Commute End</a> on your iPhone and open each one. It opens in Shortcuts, where you tap <strong>Add Shortcut</strong>. In the Files app, tapping a downloaded <code>.shortcut</code> file does the same.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Allow location, once</h3>
+            <p>Run each shortcut by hand once and allow location access when asked. Then open <strong>Settings › Privacy &amp; Security › Location Services › Shortcuts</strong> and choose <strong>Always</strong>, with <strong>Precise Location</strong> on. Without this, the automations can't read your position while the phone is in your pocket.</p>
+            <p class="tip">Running them by hand adds two test lines to the file. Delete them or ignore them.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Create the two automations</h3>
+            <p>Automations can't be shared, so you create them on your own phone. This is also where you choose your car.</p>
+            <ol>
+              <li>Open Shortcuts, go to the <strong>Automation</strong> tab and tap <strong>+</strong>.</li>
+              <li>Choose <strong>Bluetooth</strong>, then <strong>Choose</strong>, and pick your car.</li>
+              <li>Tick <strong>Is Connected</strong> and untick <strong>Is Disconnected</strong>. Tap <strong>Next</strong>.</li>
+              <li>Add the action <strong>Run Shortcut</strong> and choose <strong>Commute Start</strong>. Tap <strong>Next</strong>.</li>
+              <li>Select <strong>Run Immediately</strong> and turn <strong>Notify When Run</strong> off. Tap <strong>Done</strong>.</li>
+              <li>Repeat for <strong>Is Disconnected</strong> only, running <strong>Commute End</strong>.</li>
+            </ol>
+            <p class="tip">Menu wording changes a little between iOS versions.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Drive, then check the file</h3>
+            <p>Open the Files app and go to <strong>iCloud Drive › Shortcuts › Commute</strong>. <code>events.csv</code> appears after the first event.</p>
+          </div>
+        </li>
       </ol>
-      <p class="note">Menu wording changes a little between iOS versions.</p>
-    </li>
-    <li>
-      <h3>Drive, then check the file</h3>
-      <p>Open the Files app and go to <strong>iCloud Drive › Shortcuts › Commute</strong>. <code>events.csv</code> appears after the first event.</p>
-    </li>
-  </ol>
+    </div>
+  </section>
 
-  <h2>Reading the data</h2>
-  <p>In many cars Bluetooth connects when you turn the key to the first position, drops while the engine starts, and connects again a second later. One drive therefore leaves four lines:</p>
-<pre>start,2026-11-25 08:07:32,48.856600,2.352200
-end,2026-11-25 08:07:43,48.856600,2.352200
-start,2026-11-25 08:07:44,48.856600,2.352200
-end,2026-11-25 08:29:35,48.870100,2.331800</pre>
-  <figure>
-    <svg viewBox="0 0 640 150" role="img" aria-labelledby="tl-title tl-desc">
-      <title id="tl-title">Timeline of one drive</title>
-      <desc id="tl-desc">A start at 08:07:32, an end at 08:07:43, another start at 08:07:44, and a final end at 08:29:35. The first two events form a short blip, and the last two form the real drive.</desc>
-      <line x1="30" y1="75" x2="610" y2="75" stroke="var(--line)" stroke-width="2"/>
-      <line x1="60" y1="75" x2="110" y2="75" stroke="var(--blip)" stroke-width="8" stroke-linecap="round"/>
-      <line x1="120" y1="75" x2="580" y2="75" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
-      <g fill="var(--ink)" font-size="13" font-family="var(--font)" text-anchor="middle">
-        <circle cx="60" cy="75" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
-        <circle cx="110" cy="75" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
-        <circle cx="120" cy="75" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
-        <circle cx="580" cy="75" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
-        <text x="64" y="48" font-weight="600" text-anchor="end">start</text><text x="64" y="32" fill="var(--muted)" text-anchor="end">08:07:32</text>
-        <text x="106" y="48" font-weight="600" text-anchor="start">end</text><text x="106" y="32" fill="var(--muted)" text-anchor="start">08:07:43</text>
-        <text x="130" y="108" font-weight="600">start</text><text x="130" y="126" fill="var(--muted)">08:07:44</text>
-        <text x="580" y="48" font-weight="600">end</text><text x="580" y="32" fill="var(--muted)">08:29:35</text>
-        <text x="85" y="140" fill="var(--muted)" font-size="12">key on, engine starts</text>
-        <text x="400" y="104" fill="var(--muted)" font-size="12">the drive</text>
-      </g>
-    </svg>
-    <figcaption>The first end and the second start are one second apart. They are the engine starting, not a stop.</figcaption>
-  </figure>
-  <p>To turn rows into drives, pair each <code>start</code> with the next <code>end</code>, then join two pairs when the second <code>start</code> follows the previous <code>end</code> by less than about 90 seconds. Drop anything shorter than a minute. In the author's data, that merged every reconnect and left clean drives.</p>
+  <section id="reading" aria-labelledby="reading-title">
+    <div class="wrap">
+      <p class="section-label">Reading the data</p>
+      <h2 id="reading-title">One drive can leave four lines</h2>
+      <p class="section-intro">In many cars Bluetooth connects when you turn the key to the first position, drops while the engine starts, and connects again a second later.</p>
 
-  <h2>Good to know</h2>
-  <ul class="plain">
-    <li><strong>No GPS fix, no row.</strong> If the phone can't get a position when the event fires, the shortcut stops and that event is lost.</li>
-    <li><strong>iOS sometimes skips an automation</strong>, and Bluetooth disconnect events are reported as less reliable on some phones and cars. Expect the odd <code>start</code> with no <code>end</code>.</li>
-    <li><strong>The position is where the phone was at that moment.</strong> For <code>end</code>, that is where you parked.</li>
-    <li><strong>Only start and end points are logged.</strong> There is no route and no distance travelled.</li>
-    <li><strong>The file is your location history.</strong> Anyone you send it to learns where you live and work.</li>
-  </ul>
+      <figure class="card figure">
+        <svg viewBox="0 0 640 150" role="img" aria-labelledby="tl-title tl-desc">
+          <title id="tl-title">Timeline of one drive</title>
+          <desc id="tl-desc">A start at 08:07:32, an end at 08:07:43, another start at 08:07:44, and a final end at 08:29:35. The first two events form a short blip while the engine starts, and the last two form the real drive.</desc>
+          <line class="tl-axis" x1="30" y1="75" x2="610" y2="75"/>
+          <line class="tl-blip" x1="60" y1="75" x2="110" y2="75"/>
+          <line class="tl-drive" x1="120" y1="75" x2="580" y2="75"/>
+          <circle class="tl-dot" cx="60" cy="75" r="6"/><circle class="tl-dot" cx="110" cy="75" r="6"/>
+          <circle class="tl-dot" cx="120" cy="75" r="6"/><circle class="tl-dot" cx="580" cy="75" r="6"/>
+          <text class="tl-t" x="64" y="48" text-anchor="end">start</text><text class="tl-m" x="64" y="32" text-anchor="end">08:07:32</text>
+          <text class="tl-t" x="106" y="48">end</text><text class="tl-m" x="106" y="32">08:07:43</text>
+          <text class="tl-t" x="130" y="108" text-anchor="middle">start</text><text class="tl-m" x="130" y="126" text-anchor="middle">08:07:44</text>
+          <text class="tl-t" x="580" y="48" text-anchor="middle">end</text><text class="tl-m" x="580" y="32" text-anchor="middle">08:29:35</text>
+          <text class="tl-m" x="85" y="142" text-anchor="middle">key on, engine starts</text>
+          <text class="tl-m" x="400" y="104" text-anchor="middle">the drive</text>
+        </svg>
+        <figcaption>The first end and the second start are one second apart. They are the engine starting, not a stop.</figcaption>
+      </figure>
 
-  <h2>How it works</h2>
-  <p>Each shortcut gets the current location, takes the latitude and longitude as text with six decimals, formats the current date and time, and appends one line to <code>Commute/events.csv</code> in the Shortcuts folder of iCloud Drive. Open either one in the Shortcuts app to see exactly what it does. Neither sends data anywhere.</p>
+      <div class="rule prose">
+        <p><strong>To turn rows into drives:</strong> pair each <code>start</code> with the next <code>end</code>, then join two pairs when the second <code>start</code> follows the previous <code>end</code> by less than about 90 seconds. Drop anything shorter than a minute. In the author's data, that merged every reconnect and left clean drives.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>Other tools</h2>
-  <p>If you want full routes, distances or GPX files, an app does that better than this. <a href="https://github.com/dglancy/Driveline">Driveline</a> is an open-source iOS app that records drives and starts and stops from the same kind of Bluetooth automations. <a href="https://github.com/turagit/travel_tracker">Travel Tracker</a> logs trips to an Apple Note for mileage records.</p>
+  <section id="analyse" aria-labelledby="analyse-title">
+    <div class="wrap">
+      <p class="section-label">What next</p>
+      <h2 id="analyse-title">Ask your favorite LLM about your drives</h2>
+      <p class="section-intro">The file is plain text, so any LLM can read it. Upload <code>events.csv</code>, or paste its contents, together with a prompt like this one.</p>
 
-  <footer>Made for people who want a plain file and nothing else.</footer>
+      <div class="card prompt">
+        <div class="prompt-bar">
+          <span>Example prompt</span>
+          <button class="btn btn-ghost btn-small" type="button" data-copy="#prompt-text">Copy prompt</button>
+        </div>
+<pre id="prompt-text">Here is a CSV of my car's Bluetooth connect (start) and disconnect (end) events. Columns: event, timestamp (local time), lat, lon. There is no header row. Bluetooth drops for a second while the engine starts, so merge an end followed by a start less than 90 seconds later into one drive, and ignore anything shorter than a minute. Then list my drives with departure time, arrival time, duration and straight-line distance. Group the start and end points into places and guess which are home and work. Finally, show my average commute duration by weekday and by departure hour.</pre>
+      </div>
+      <p class="copy-status visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+
+      <ul class="ideas" aria-label="Other questions to ask">
+        <li>Which day is my slowest commute?</li>
+        <li>How often do I stop somewhere on the way home?</li>
+        <li>What time should I leave to arrive by 9?</li>
+        <li>Plot my drives on a map</li>
+      </ul>
+      <p class="privacy"><strong>Your file shows where you live and work.</strong> Check what the service does with uploaded files before you send it, or use a model that runs on your own computer.</p>
+    </div>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="section-label">Good to know</p>
+      <h2 id="limits-title">What it can't do</h2>
+      <ul class="limits">
+        <li class="card"><strong>No GPS fix, no row</strong>If the phone can't get a position when the event fires, the shortcut stops and that event is lost.</li>
+        <li class="card"><strong>iOS sometimes skips an automation</strong>Bluetooth disconnect events are reported as less reliable on some phones and cars. Expect the odd start with no end.</li>
+        <li class="card"><strong>Start and end points only</strong>There is no route and no distance travelled. The position is where the phone was at that moment, so for an end it's where you parked.</li>
+        <li class="card"><strong>The file is your location history</strong>Anyone you send it to learns where you live and work.</li>
+      </ul>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://github.com/victorsc/commute-logger" rel="noopener noreferrer">Source on GitHub</a>
+      <a href="https://github.com/victorsc/commute-logger/issues" rel="noopener noreferrer">Report a problem</a>
+      <a href="https://github.com/victorsc/commute-logger/blob/main/LICENSE" rel="noopener noreferrer">MIT license</a>
+    </div>
+    <p>Each shortcut gets the current location, formats the time, and appends one line to <code>Commute/events.csv</code>. Open either one in the Shortcuts app to see exactly what it does. Neither sends data anywhere.</p>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
 </body>
 </html>
